@@ -2,40 +2,40 @@
 
 **A mobile-first membership status portal for Chulalongkorn University Dance Club.**
 
-เว็บสำหรับให้สมาชิกประมาณ 300 คนตรวจสอบสถานะและกิจกรรมของตนเอง ผ่านหน้าเว็บที่เชื่อมกับ Google Sheets ของชมรม โดยไม่ต้องค้นข้อมูลในตารางด้วยตัวเอง
+A web app that lets the club's roughly 300 members check their own status and activity record. It reads the club's Google Sheets directly, so members never have to dig through the spreadsheet themselves.
 
 **Tech stack:** HTML · CSS · JavaScript · Google Apps Script · Google Sheets  
 **Interface:** English · Mobile-first · Responsive desktop
 
-**Live demo:** [tamingakaraponz.github.io/cudc-member-status](https://tamingakaraponz.github.io/cudc-member-status/) (ข้อมูลสมมติเท่านั้น ไม่เชื่อมกับ Google Sheet ของชมรม)
+**Live demo:** [tamingakaraponz.github.io/cudc-member-status](https://tamingakaraponz.github.io/cudc-member-status/) (fictional data only; not connected to the club's Google Sheet)
 
 ## Screenshots
 
-ภาพจาก local preview ด้วยข้อมูล demo สมมติ (ไม่ใช่ข้อมูลสมาชิกจริง)
+Captured from a local preview using fictional demo data (no real member data).
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/mobile-search.jpg" width="240" alt="Search page on mobile with Last updated shown under the title"><br><sub>หน้าค้นหา</sub></td>
-    <td align="center"><img src="docs/screenshots/mobile-result.jpg" width="240" alt="Member result card with status, Dancer, Staff and Workshop counts and activities"><br><sub>ผลลัพธ์สมาชิก</sub></td>
-    <td align="center"><img src="docs/screenshots/mobile-matches-help.jpg" width="240" alt="Two matching members to choose from, with the help panel open"><br><sub>เบอร์ซ้ำ + ปุ่ม ?</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-search.jpg" width="240" alt="Search page on mobile with Last updated shown under the title"><br><sub>Search</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-result.jpg" width="240" alt="Member result card with status, Dancer, Staff and Workshop counts and activities"><br><sub>Member result</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-matches-help.jpg" width="240" alt="Two matching members to choose from, with the help panel open"><br><sub>Duplicate phone + help button</sub></td>
   </tr>
 </table>
 
-<p align="center"><img src="docs/screenshots/desktop-choreo.jpg" width="720" alt="Choreo member result on desktop"><br><sub>Desktop · สมาชิก Choreo</sub></p>
+<p align="center"><img src="docs/screenshots/desktop-choreo.jpg" width="720" alt="Choreo member result on desktop"><br><sub>Desktop · Choreo member</sub></p>
 
 ## Problem & solution
 
-ข้อมูลกิจกรรมและสถานะถูกอัปเดตใน Google Sheets อยู่เสมอ โปรเจกต์นี้จึงสร้างช่องทางให้สมาชิกค้นข้อมูลด้วยรหัสนิสิตหรือเบอร์โทร และดูผลจากข้อมูลล่าสุดที่บันทึกไว้ พร้อมรองรับกรณีข้อมูลตรงกันหลายคน
+Activity and status records are updated in Google Sheets all the time. This project gives members a simple way to look themselves up by student ID or phone number and see the latest recorded data, including when more than one record matches.
 
 ## Features
 
-- ค้นด้วยรหัสนิสิตหรือเบอร์โทรแบบเต็ม พร้อมจัดการรูปแบบขีด ช่องว่าง เลขไทย และ +66
-- แสดงสถานะจากชีต จำนวน Dancer, Staff และ Workshop พร้อมรายการกิจกรรม สำหรับ Choreo ใช้ข้อมูลจากแท็บ Choreo
-- อ่านข้อมูลใหม่ทุกครั้งที่ค้น พร้อมสถานะกำลังโหลด ข้อความไม่พบข้อมูล และข้อความเมื่อเกิดข้อผิดพลาด
-- Responsive UI โทนม่วงชุดเดียว ใช้ฟอนต์ Plus Jakarta Sans (ภาษาไทยใช้ Noto Sans Thai) แสดงวันอัปเดตจากชีตตั้งแต่หน้าแรก
-- เมื่อพบสมาชิก การ์ดค้นหาจะซ่อน เหลือเฉพาะกล่องข้อมูล และมีปุ่ม "?" มุมล่างขวาสำหรับช่องทางติดต่อ
-- ชื่อกิจกรรมใช้ชื่อคอลัมน์ในชีตตามที่เขียนไว้
-- Demo members สำหรับทดสอบเว็บที่ deploy แล้วโดยไม่แตะชีตจริง (ปิดได้ด้วย `DEMO_ENABLED = false` ใน `Code.gs`)
+- Search by full student ID or phone number; dashes, spaces, Thai digits and +66 are handled
+- Shows the status from the sheet, Dancer / Staff / Workshop counts and the activity list; Choreo members use data from the Choreo tab
+- Reads fresh data on every search, with loading, not-found and error states
+- Responsive UI in a single violet palette, Plus Jakarta Sans (Noto Sans Thai for Thai text), with the sheet's last-updated date shown on the first screen
+- Once a member is found, the search card hides and only the result card remains; a floating "?" button shows contact details
+- Activity names use the sheet's column headers exactly as written
+- Demo members for testing the deployed site without touching the real sheet (turn off with `DEMO_ENABLED = false` in `Code.gs`)
 
 ## How it works
 
@@ -50,54 +50,54 @@ flowchart LR
 
 ## Development & collaboration
 
-พัฒนาและปรับปรุงจากโจทย์ของชมรม ผ่านการกำหนดความต้องการ ออกแบบ mobile-first ทดลองใช้งาน และปรับแก้จาก feedback โดยใช้ AI ช่วยในการพัฒนาและทดสอบโค้ด
+Built and refined from the club's requirements: gathering needs, designing mobile-first, trial use, and iterating on feedback. AI assistance was used for development and testing.
 
 ## Testing & limitations
 
-- **19 + 11 automated checks** (`test-identifiers.cjs` และ `test-demo-members.cjs`) ทดสอบ backend ด้วยข้อมูลสมมติและ SpreadsheetApp จำลอง รวมถึงรูปแบบเบอร์ ข้อมูลซ้ำ Workshop และ Choreo
-- ทดสอบ `/exec` เบื้องต้นด้วยคำค้นที่ไม่พบ **10 คำขอจาก 10 แท็บในเบราว์เซอร์เดียว** ได้ผลตอบกลับครบ การทดลองนี้ไม่ใช่การทดสอบผู้ใช้ 300 คนพร้อมกัน
-- มีการตรวจผล Workshop หนึ่งรายกับไฟล์ชีตตัวอย่าง และผู้พัฒนายืนยันว่าทดสอบ Choreo แล้ว; ควรตรวจบัญชีผู้ใช้อื่นและข้อมูลจริงก่อนเผยแพร่ในวงกว้าง
-- ระบบไม่มีการล็อกอิน ผู้ที่รู้รหัสนิสิตหรือเบอร์โทรของผู้อื่นอาจค้นดูข้อมูลที่เว็บแสดงได้ หมายเลขที่ใช้ค้นถูกส่งไป backend แต่ไม่ส่งกลับในผลลัพธ์
-- ช่องกิจกรรมว่างไม่ยืนยันว่าไม่ได้เข้าร่วม และ Last updated อ้างอิงค่าที่กรอกใน `ชีต4!B10` ไม่ใช่เวลาที่ระบบตรวจจับเอง
+- **19 + 11 automated checks** (`test-identifiers.cjs` and `test-demo-members.cjs`) exercise the backend with fictional data and a mocked SpreadsheetApp, covering phone formats, duplicate records, Workshop and Choreo
+- A basic `/exec` check sent **10 not-found searches from 10 tabs in one browser**; all returned. This is not a test of 300 concurrent users
+- One Workshop result was checked against a sample sheet, and the developer confirmed Choreo was tested; other accounts and real data should be verified before wider rollout
+- There is no login: anyone who knows another member's student ID or phone number can view what the site shows for them. The searched number is sent to the backend but never returned in the response
+- A blank activity cell does not confirm non-attendance, and Last updated is the value typed into `ชีต4!B10`, not a time the system detects
 
 ## Future improvements
 
-- ทดสอบการใช้งานพร้อมกันด้วยอุปกรณ์และบัญชีที่หลากหลาย พร้อมบันทึกความเร็วและข้อผิดพลาด
-- ทบทวนวิธีตรวจสอบตัวตนกับผู้ดูแล หากต้องจำกัดการเข้าถึงข้อมูลให้เฉพาะเจ้าของ
+- Test concurrent use across varied devices and accounts, recording speed and errors
+- Review identity verification with the club admins if access must be limited to each member's own record
 
-## ติดตั้งใน Google Apps Script
+## Set up in Google Apps Script
 
-1. สร้างโปรเจกต์ Apps Script ด้วยบัญชีที่มีสิทธิ์อ่าน Google Sheets ที่ต้องการ
-2. คัดลอก `Code.gs` ไปใส่ไฟล์สคริปต์ และสร้างไฟล์ HTML ชื่อ `Index` จาก `Index.html`
-3. เปิด **Project Settings → Show appsscript.json** และคัดลอก `appsscript.json` หากต้องการใช้การตั้งค่าเดียวกัน
-4. ตรวจ `CUDC_CONFIG` ใน `Code.gs` ให้ตรงกับ spreadsheet และแท็บ `Attendance`; แท็บ `Choreo` และ `ชีต4` ต้องมีโครงสร้างที่โค้ดรองรับ
-5. กด **Deploy → New deployment → Web app** เลือกให้รันในบัญชีผู้ deploy และกำหนดสิทธิ์ผู้เข้าใช้ตามที่ต้องการ จากนั้นอนุญาตสิทธิ์ตามที่ Google แสดง
-6. ทดสอบด้วยลิงก์ `/dev` และทดสอบลิงก์ `/exec` ด้วยบัญชีที่ไม่มีสิทธิ์เปิดชีต ก่อนส่งให้สมาชิก
+1. Create an Apps Script project with an account that can read the target Google Sheet
+2. Copy `Code.gs` into the script file, and create an HTML file named `Index` from `Index.html`
+3. To use the same settings, open **Project Settings → Show appsscript.json** and copy `appsscript.json`
+4. Check that `CUDC_CONFIG` in `Code.gs` matches the spreadsheet and the `Attendance` tab; the `Choreo` and `ชีต4` tabs must have the structure the code expects
+5. **Deploy → New deployment → Web app**, run as the deploying account, choose who can access it, then grant the permissions Google asks for
+6. Test with the `/dev` link, and test the `/exec` link with an account that cannot open the sheet, before sharing it with members
 
-Spreadsheet ID และ LINE ติดต่อที่อยู่ในซอร์สเป็นข้อมูลที่มองเห็นได้ใน public repository ควรเปลี่ยนให้ตรงกับผู้ดูแลก่อนนำไปใช้เอง และไม่อัปโหลดไฟล์ข้อมูลสมาชิกขึ้น GitHub
+The Spreadsheet ID and the LINE contact in the source are visible in this public repository. Change them to your own before reusing the code, and never upload member data files to GitHub.
 
-## อัปเดตเว็บที่ deploy แล้ว
+## Updating the deployed site
 
-หลังแก้โค้ด ให้วางไฟล์ที่เปลี่ยนลง Apps Script และบันทึก จากนั้นเลือก **Deploy → Manage deployments → Edit → New version → Deploy** เพื่ออัปเดต deployment เดิม การ push ขึ้น GitHub เพียงอย่างเดียวไม่ได้อัปเดตเว็บ `/exec`
+After changing the code, paste the changed files into Apps Script and save, then **Deploy → Manage deployments → Edit → New version → Deploy** to update the existing deployment. Pushing to GitHub alone does not update the `/exec` site.
 
-## ทดสอบ
+## Tests
 
-ใช้ Node.js รัน `node test-identifiers.cjs` และ `node test-demo-members.cjs` เพื่อทดสอบการค้นด้วยข้อมูลสมมติและ SpreadsheetApp จำลอง ผลทดสอบนี้ไม่ยืนยันการเชื่อมต่อ Google Sheets จริง สิทธิ์ผู้ใช้อื่น หรือประสิทธิภาพเมื่อมีผู้ค้นพร้อมกัน
+With Node.js, run `node test-identifiers.cjs` and `node test-demo-members.cjs` to test searches with fictional data and a mocked SpreadsheetApp. These tests do not confirm the live Google Sheets connection, other users' permissions, or performance under concurrent searches.
 
 ### GitHub Pages demo
 
-`docs/index.html` สร้างจาก `Index.html` + `Code.gs` ด้วย `node tools/build-pages-demo.cjs` โดย `Code.gs` จะรันในเบราว์เซอร์กับชีตจำลองที่ว่างเปล่า จึงค้นเจอได้เฉพาะ demo members ด้านล่าง ไม่มีการเชื่อมต่อ Google Sheets จริง หลังแก้ `Index.html` หรือ `Code.gs` ให้รันคำสั่งนี้ใหม่ก่อน commit
+`docs/index.html` is built from `Index.html` + `Code.gs` by `node tools/build-pages-demo.cjs`. `Code.gs` runs in the browser against an empty fake sheet, so only the demo members below can be found and no real Google Sheets data is accessed. Re-run the command before committing whenever `Index.html` or `Code.gs` changes.
 
 ### Demo members
 
-ค้นบนเว็บที่ deploy แล้วด้วยรหัสสมมติเหล่านี้ได้ (ไม่มีอยู่ในชีตจริง):
+Search the deployed site or the demo with these fictional numbers (they are not in the real sheet):
 
-| ค้นด้วย | ผลลัพธ์ |
+| Search for | Result |
 |---|---|
 | `6999999901` | Qualified |
 | `6999999902` | Unqualified |
 | `6999999903` | Choreo |
 | `6999999904` | Not recorded |
-| `0999999905` | เบอร์ซ้ำ 2 คน ให้เลือก |
+| `0999999905` | Two members share this phone; pick one |
 
-อย่านำรหัสนิสิต เบอร์โทร รายชื่อ หรือไฟล์ชีตจริงมาใส่ใน tests, issues หรือ commit ของ repository
+Never put real student IDs, phone numbers, names or sheet files in tests, issues or commits to this repository.
