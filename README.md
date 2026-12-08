@@ -7,6 +7,8 @@
 **Tech stack:** HTML · CSS · JavaScript · Google Apps Script · Google Sheets  
 **Interface:** English · Mobile-first · Responsive desktop
 
+**Live demo:** [tamingakaraponz.github.io/cudc-member-status](https://tamingakaraponz.github.io/cudc-member-status/) (ข้อมูลสมมติเท่านั้น ไม่เชื่อมกับ Google Sheet ของชมรม)
+
 ## Screenshots
 
 ภาพจาก local preview ด้วยข้อมูล demo สมมติ (ไม่ใช่ข้อมูลสมาชิกจริง)
@@ -81,6 +83,10 @@ Spreadsheet ID และ LINE ติดต่อที่อยู่ในซ�
 ## ทดสอบ
 
 ใช้ Node.js รัน `node test-identifiers.cjs` และ `node test-demo-members.cjs` เพื่อทดสอบการค้นด้วยข้อมูลสมมติและ SpreadsheetApp จำลอง ผลทดสอบนี้ไม่ยืนยันการเชื่อมต่อ Google Sheets จริง สิทธิ์ผู้ใช้อื่น หรือประสิทธิภาพเมื่อมีผู้ค้นพร้อมกัน
+
+### GitHub Pages demo
+
+`docs/index.html` สร้างจาก `Index.html` + `Code.gs` ด้วย `node tools/build-pages-demo.cjs` โดย `Code.gs` จะรันในเบราว์เซอร์กับชีตจำลองที่ว่างเปล่า จึงค้นเจอได้เฉพาะ demo members ด้านล่าง ไม่มีการเชื่อมต่อ Google Sheets จริง หลังแก้ `Index.html` หรือ `Code.gs` ให้รันคำสั่งนี้ใหม่ก่อน commit
 
 ### Demo members
 
