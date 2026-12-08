@@ -7,6 +7,46 @@ const CUDC_CONFIG = Object.freeze({
   maxQueryLength: 30
 });
 
+// Demo members for testing the deployed page without touching the Google Sheet.
+// IDs and phones are fictional (6999999xxx / 0999999xxx). Set DEMO_ENABLED to false to remove them.
+const DEMO_ENABLED = true;
+const DEMO_MEMBERS = Object.freeze([
+  { row: 9001, studentId: '6999999901', phone: '0999999901', name: 'Demo Qualified', nickname: 'Demo', status: 'Qualified',
+    dancer: 2, staff: 1, workshop: 0, hasUnrecognizedRole: false,
+    activities: [{ name: 'Freshmen night', role: 'Dancer' }, { name: 'Audition', role: 'Staff' }, { name: 'Higher Level Showcase 2026', role: 'Dancer' }] },
+  { row: 9002, studentId: '6999999902', phone: '0999999902', name: 'Demo Unqualified', nickname: 'Test', status: 'Unqualified',
+    dancer: 1, staff: 0, workshop: 0, hasUnrecognizedRole: false,
+    activities: [{ name: 'First Meet (WS#1)', role: 'Dancer' }] },
+  { row: 9003, studentId: '6999999903', phone: '0999999903', name: 'Demo Choreo', nickname: 'Choreo', status: 'Qualified',
+    choreo: 2, isChoreo: true, hasUnrecognizedRole: false,
+    activities: [{ name: 'Freshmen night', role: 'Choreo' }, { name: 'First Date', role: 'Choreo' }] },
+  { row: 9004, studentId: '6999999904', phone: '0999999904', name: 'Demo Not Recorded', nickname: 'Blank', status: 'Not recorded',
+    dancer: null, staff: null, workshop: null, hasUnrecognizedRole: true, activities: [] },
+  { row: 9005, studentId: '6999999905', phone: '0999999905', name: 'Demo Twin', nickname: 'Alpha', status: 'Qualified',
+    dancer: 1, staff: 0, workshop: 1, hasUnrecognizedRole: false, activities: [{ name: 'Audition', role: 'Dancer' }] },
+  { row: 9006, studentId: '6999999906', phone: '0999999905', name: 'Demo Twin', nickname: 'Beta', status: 'Unqualified',
+    dancer: 0, staff: 1, workshop: 0, hasUnrecognizedRole: false, activities: [{ name: 'Audition', role: 'Staff' }] }
+]);
+
+function demoMatches_(key) {
+  if (!DEMO_ENABLED) return [];
+  const isStudentId = /^6\d{9}$/.test(key);
+  const phone = isStudentId ? '' : phoneKey_(key);
+  return DEMO_MEMBERS.filter(function (member) {
+    return (isStudentId && member.studentId === key) || (phone && member.phone === phone);
+  });
+}
+
+// Strip internal fields so a demo member has the same shape as a real response.
+function demoView_(member) {
+  const view = { name: member.name, nickname: member.nickname, status: member.status,
+    activities: member.activities.map(function (a) { return { name: a.name, role: a.role }; }),
+    hasUnrecognizedRole: member.hasUnrecognizedRole };
+  if (member.isChoreo) { view.choreo = member.choreo; view.isChoreo = true; }
+  else { view.dancer = member.dancer; view.staff = member.staff; view.workshop = member.workshop; }
+  return view;
+}
+
 function doGet() {
   return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle('CUDC • Member Status')
@@ -34,6 +74,9 @@ function testConnection_() {
 function searchMembers(query) {
   return safeResponse_(function () {
     const key = queryKey_(query);
+    const demo = demoMatches_(key);
+    if (demo.length === 1) return { kind: 'single', member: demoView_(demo[0]) };
+    if (demo.length > 1) return { kind: 'matches', matches: demo.map(function (m) { return { row: m.row, name: m.name, nickname: m.nickname }; }) };
     const data = readAttendance_(); // Fresh read on every search; no cache.
     const found = matchingRows_(data, key);
     if (!found.length) return { kind: 'empty' };
@@ -53,6 +96,10 @@ function getMember(query, selection) {
         typeof selection.name !== 'string' || typeof selection.nickname !== 'string') {
       throw new Error('INVALID_SELECTION');
     }
+    const demo = demoMatches_(key).filter(function (m) {
+      return m.row === selection.row && m.name === selection.name && m.nickname === selection.nickname;
+    });
+    if (demo.length === 1) return { kind: 'single', member: demoView_(demo[0]) };
     const data = readAttendance_();
     const index = selection.row - 2;
     const row = data.rows[index];
@@ -143,12 +190,9 @@ function countValue_(value) {
   return Number.isSafeInteger(number) ? number : null;
 }
 
-function activityTitle_(header, column) {
-  // English interface; original member names remain in their source language.
-  const aliases = { 'งานบอล?': 'Football event (?)' };
-  const title = header.trim();
-  return Object.prototype.hasOwnProperty.call(aliases, title) ? aliases[title] :
-    (/[\u0E00-\u0E7F]/.test(title) ? 'Activity ' + column : title);
+// Activity names are the sheet's column headers, shown exactly as written.
+function activityTitle_(header) {
+  return header.trim();
 }
 
 function choreoView_(studentId) {
@@ -174,7 +218,7 @@ function choreoView_(studentId) {
     if (!value || value === 'false') continue;
     if (value !== 'true') { hasUnrecognizedRole = true; continue; }
     if (!headers[column].trim()) throw new Error('CHOREO_LOOKUP');
-    activities.push({ name: activityTitle_(headers[column], column + 1), role: 'Choreo' });
+    activities.push({ name: activityTitle_(headers[column]), role: 'Choreo' });
   }
   return { status: status, choreo: countValue_(row[countColumns[0]]), activities: activities, hasUnrecognizedRole: hasUnrecognizedRole };
 }
@@ -195,7 +239,7 @@ function memberView_(data, index) {
     const roleKey = value.toLowerCase();
     if (roleKey !== 'dancer' && roleKey !== 'staff' && roleKey !== 'workshop') { hasUnrecognizedRole = true; continue; }
     if (!data.headers[column].trim()) throw new Error('SHEET_STRUCTURE');
-    activities.push({ name: activityTitle_(data.headers[column], column + 1), role: {dancer:'Dancer',staff:'Staff',workshop:'Workshop'}[roleKey] });
+    activities.push({ name: activityTitle_(data.headers[column]), role: {dancer:'Dancer',staff:'Staff',workshop:'Workshop'}[roleKey] });
   }
   const status = criteria || 'Not recorded';
   // Explicit allowlist: no source row, title, student ID, phone, or other columns.
