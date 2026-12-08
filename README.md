@@ -7,6 +7,20 @@
 **Tech stack:** HTML · CSS · JavaScript · Google Apps Script · Google Sheets  
 **Interface:** English · Mobile-first · Responsive desktop
 
+## Screenshots
+
+ภาพจาก local preview ด้วยข้อมูล demo สมมติ (ไม่ใช่ข้อมูลสมาชิกจริง)
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/mobile-search.jpg" width="240" alt="Search page on mobile with Last updated shown under the title"><br><sub>หน้าค้นหา</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-result.jpg" width="240" alt="Member result card with status, Dancer, Staff and Workshop counts and activities"><br><sub>ผลลัพธ์สมาชิก</sub></td>
+    <td align="center"><img src="docs/screenshots/mobile-matches-help.jpg" width="240" alt="Two matching members to choose from, with the help panel open"><br><sub>เบอร์ซ้ำ + ปุ่ม ?</sub></td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/screenshots/desktop-choreo.jpg" width="720" alt="Choreo member result on desktop"><br><sub>Desktop · สมาชิก Choreo</sub></p>
+
 ## Problem & solution
 
 ข้อมูลกิจกรรมและสถานะถูกอัปเดตใน Google Sheets อยู่เสมอ โปรเจกต์นี้จึงสร้างช่องทางให้สมาชิกค้นข้อมูลด้วยรหัสนิสิตหรือเบอร์โทร และดูผลจากข้อมูลล่าสุดที่บันทึกไว้ พร้อมรองรับกรณีข้อมูลตรงกันหลายคน
@@ -48,7 +62,6 @@ flowchart LR
 
 - ทดสอบการใช้งานพร้อมกันด้วยอุปกรณ์และบัญชีที่หลากหลาย พร้อมบันทึกความเร็วและข้อผิดพลาด
 - ทบทวนวิธีตรวจสอบตัวตนกับผู้ดูแล หากต้องจำกัดการเข้าถึงข้อมูลให้เฉพาะเจ้าของ
-- เพิ่มภาพตัวอย่างการใช้งานที่สร้างจากข้อมูลสมมติสำหรับผู้พิจารณา portfolio
 
 ## ติดตั้งใน Google Apps Script
 
